@@ -28,6 +28,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--config", required=True)
     parser.add_argument("--set", nargs="*", default=[])
+    parser.add_argument("--threads", type=int, default=None, help="CPU iş parçacığı sayısı (varsayılan: tüm çekirdekler)")
     args = parser.parse_args()
     overrides = {k: yaml.safe_load(v) for k, _, v in (p.partition("=") for p in args.set)}
     cfg = load_config(args.config, overrides)
@@ -37,7 +38,7 @@ def main() -> None:
     torch.manual_seed(cfg.seed)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     if device.type == "cpu":
-        torch.set_num_threads(os.cpu_count() or 1)
+        torch.set_num_threads(args.threads or os.cpu_count() or 1)
     print(f"{cfg.name} | {cfg.model.backbone} {cfg.model.layers} | coreset %{cfg.model.coreset_ratio * 100:g} | {device}")
 
     results = []
