@@ -12,6 +12,7 @@ from __future__ import annotations
 import argparse
 import sys
 import tarfile
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -54,7 +55,15 @@ def main() -> None:
         archive = out / f"{category}.tar.xz"
         if not archive.exists():
             print(f"{category}: indiriliyor...")
-            urllib.request.urlretrieve(BASE_URL.format(category), archive)
+            try:
+                urllib.request.urlretrieve(BASE_URL.format(category), archive)
+            except urllib.error.HTTPError as err:
+                archive.unlink(missing_ok=True)
+                sys.exit(
+                    f"{category}: indirme başarısız (HTTP {err.code}). Arşivi resmi sayfadan elle indirip "
+                    f"{out}/ klasörüne koyun ve bu komutu tekrar çalıştırın:\n"
+                    "https://www.mvtec.com/company/research/datasets/mvtec-ad/downloads"
+                )
         print(f"{category}: açılıyor...")
         safe_extract(archive, out)
         if not args.keep_archives:
