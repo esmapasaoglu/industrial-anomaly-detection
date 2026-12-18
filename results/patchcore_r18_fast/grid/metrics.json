@@ -1,0 +1,17 @@
+{
+  "category": "grid",
+  "train_images": 264,
+  "test_images": 78,
+  "test_defective": 57,
+  "image_auroc": 0.9624,
+  "image_f1": 0.9474,
+  "pixel_auroc": 0.9743,
+  "pixel_f1": 0.4079,
+  "pro": 0.9,
+  "memory_bank_patches": 2070,
+  "memory_bank_mb": 3.0,
+  "fit_seconds": 455.6,
+  "inference_ms_per_image": 306.4,
+  "image_threshold": 1.5116,
+  "pixel_threshold": 1.6657
+}

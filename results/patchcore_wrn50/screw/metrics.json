@@ -1,0 +1,17 @@
+{
+  "category": "screw",
+  "train_images": 320,
+  "test_images": 160,
+  "test_defective": 119,
+  "image_auroc": 0.9836,
+  "image_f1": 0.9627,
+  "pixel_auroc": 0.9931,
+  "pixel_f1": 0.4214,
+  "pro": 0.9543,
+  "memory_bank_patches": 25088,
+  "memory_bank_mb": 98.0,
+  "fit_seconds": 6478.5,
+  "inference_ms_per_image": 1831.2,
+  "image_threshold": 1.1542,
+  "pixel_threshold": 1.3242
+}

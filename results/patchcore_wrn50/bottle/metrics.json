@@ -1,0 +1,17 @@
+{
+  "category": "bottle",
+  "train_images": 209,
+  "test_images": 83,
+  "test_defective": 63,
+  "image_auroc": 1.0,
+  "image_f1": 1.0,
+  "pixel_auroc": 0.9864,
+  "pixel_f1": 0.7799,
+  "pro": 0.9424,
+  "memory_bank_patches": 16386,
+  "memory_bank_mb": 64.0,
+  "fit_seconds": 2616.0,
+  "inference_ms_per_image": 1381.2,
+  "image_threshold": 1.4891,
+  "pixel_threshold": 1.5665
+}

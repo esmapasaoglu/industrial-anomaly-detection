@@ -1,0 +1,30 @@
+{
+  "name": "patchcore_r18_fast",
+  "seed": 0,
+  "output_dir": "results",
+  "batch_size": 8,
+  "data": {
+    "root": "data/mvtec",
+    "categories": [
+      "bottle",
+      "metal_nut",
+      "screw",
+      "grid"
+    ],
+    "resize": 256,
+    "crop": 224
+  },
+  "model": {
+    "backbone": "resnet18",
+    "layers": [
+      "layer2",
+      "layer3"
+    ],
+    "patch_size": 3,
+    "target_dim": 384,
+    "coreset_ratio": 0.01,
+    "projection_dim": 128,
+    "num_neighbors": 9,
+    "blur_sigma": 4.0
+  }
+}

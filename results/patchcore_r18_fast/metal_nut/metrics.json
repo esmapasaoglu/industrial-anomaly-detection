@@ -1,0 +1,17 @@
+{
+  "category": "metal_nut",
+  "train_images": 220,
+  "test_images": 115,
+  "test_defective": 93,
+  "image_auroc": 0.998,
+  "image_f1": 0.9946,
+  "pixel_auroc": 0.9712,
+  "pixel_f1": 0.8213,
+  "pro": 0.9112,
+  "memory_bank_patches": 1725,
+  "memory_bank_mb": 2.5,
+  "fit_seconds": 330.9,
+  "inference_ms_per_image": 293.7,
+  "image_threshold": 2.0093,
+  "pixel_threshold": 1.8956
+}
